@@ -28,7 +28,7 @@ spec:
         - name: churn-api
           # The train-gate workflow publishes :<sha>; CI publishes :<sha>-ci
           # and commits its selected image tag here for Argo CD to sync.
-          image: ghcr.io/3omdeh/ai381-lab5:09f78f7-ci
+          image: ghcr.io/3omdeh/ai381-lab5:does-not-exist-bad-rollout
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
