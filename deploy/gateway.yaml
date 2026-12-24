@@ -1,0 +1,38 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: churn-api-gateway
+  namespace: ai381-lab5
+  labels:
+    app.kubernetes.io/part-of: ai381-lab5
+spec:
+  # This GatewayClass is supplied by the Envoy Gateway controller installed
+  # in the cluster. The manifests are safe to sync after that controller is up.
+  gatewayClassName: eg
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: churn-api
+  namespace: ai381-lab5
+  labels:
+    app.kubernetes.io/part-of: ai381-lab5
+spec:
+  parentRefs:
+    - name: churn-api-gateway
+      sectionName: http
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: churn-api
+          port: 80
