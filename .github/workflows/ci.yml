@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Name the image after the commit
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::7}-ci" >> "$GITHUB_ENV"
       - name: Build
         run: docker build --build-arg GIT_SHA="$GITHUB_SHA" -t "$IMAGE" .
       - name: Smoke test the container
