@@ -1,15 +1,3 @@
-# AI381 Lab 5 starter · a working Lab 3 service
-
-Need an Azure account, or trouble creating one? See the page "Getting Azure access for the labs" on e-learning.
-
-Dr. Tariq Al-Omari · AI381 Machine Learning Operations · JUST · Fall 2026/27
-
-Use this only if your own Lab 3 repository is not working. It contains a complete Lab 3 solution for the
-churn model: the tested FastAPI service and container from Lab 2, MLflow tracking with three candidates
-(`src/train/experiment.py`), the promotion gate (`src/train/promote.py`), Docker Compose with MLflow, and the
-training workflow that deploys to Azure Container Apps with OIDC. The full Lab 5 instructions, checkpoints
-and rubric are on e-learning. If you use this starter, say so in your video.
-
 ## Run it
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
