@@ -1,0 +1,48 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: churn-api
+  namespace: monitoring
+  labels:
+    release: monitoring
+    app.kubernetes.io/part-of: ai381-lab5
+spec:
+  namespaceSelector:
+    matchNames:
+      - ai381-lab5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: churn-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 5s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: churn-api-slo
+  namespace: monitoring
+  labels:
+    release: monitoring
+    app.kubernetes.io/part-of: ai381-lab5
+spec:
+  groups:
+    - name: churn-api-slo
+      interval: 30s
+      rules:
+        - alert: ChurnAPISLOViolation
+          expr: |
+            sum(rate(http_requests_total{namespace="ai381-lab5",path="/predict",status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_requests_total{namespace="ai381-lab5",path="/predict",status=~"2..|5.."}[5m])), 1e-9)
+            > 0.01
+          for: 5m
+          labels:
+            severity: warning
+            service: churn-api
+          annotations:
+            summary: "Churn API prediction SLO is below target"
+            description: "More than 1% of eligible /predict requests returned 5xx responses for five minutes."
+            runbook: "See monitoring/slo.md in the repository."
